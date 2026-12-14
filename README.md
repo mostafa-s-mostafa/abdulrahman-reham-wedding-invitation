@@ -22,4 +22,4 @@ To change the date or time, edit `weddingDate` at the top of `script.js` and the
 - `index.html` — invitation content and envelope opening screen
 - `styles.css` — visual design, responsive layout, and animations
 - `script.js` — envelope interaction, countdown, and share action
-- `assets/invitation-song.mp3` - wedding soundtrack provided by the user
+- `invitation-song.mp3` - wedding soundtrack provided by the user
