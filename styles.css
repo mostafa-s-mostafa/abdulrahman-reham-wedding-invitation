@@ -61,7 +61,7 @@ body:has(.opening:not(.is-opening)) { overflow: hidden; }
 @keyframes reveal-section { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 .invite-frame { position: absolute; z-index: -1; inset: 12px; border: 1px solid rgba(151, 112, 77, .26); pointer-events: none; }
 .topline { display: flex; align-items: center; justify-content: space-between; color: var(--ink); }
-.monogram { font: 500 22px/1 var(--serif); letter-spacing: 1px; }
+.monogram { font: 500 22px/1 var(--serif); letter-spacing: 1px; } .monogram .top-mark { display: block; width: 40px; height: auto; }
 .monogram span { padding: 0 3px; color: #aa8968; font-size: 14px; }
 .topline-label { color: var(--ink-soft); font-size: 7px; letter-spacing: 2px; }
 .hero { position: relative; padding-top: 48px; text-align: center; }
