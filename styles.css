@@ -36,9 +36,9 @@ body:has(.opening:not(.is-opening)) { overflow: hidden; }
 .panel-left { z-index: 3; background: #eddfcc; clip-path: polygon(0 0, 50% 58%, 0 100%); transform-origin: left center; }
 .panel-right { z-index: 3; background: #ddc8b0; clip-path: polygon(100% 0, 50% 58%, 100% 100%); transform-origin: right center; }
 .panel-top { z-index: 4; background: #f0e2d0; clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top; }
-.wax-seal { position: absolute; z-index: 5; top: 58%; left: 50%; display: flex; align-items: center; justify-content: center; width: clamp(54px, 17vw, 70px); aspect-ratio: 1; border: 2px solid #906548; border-radius: 47% 53% 48% 52% / 52% 47% 53% 48%; color: #fff8ef; background: radial-gradient(circle at 35% 25%, #b99273, #94674c 72%); box-shadow: 0 3px 8px #775c4655, inset 0 0 0 4px #a77b5b; transform: translate(-50%, -50%); font: 500 23px/1 var(--serif); transition: opacity .25s ease, transform .3s ease; }
-.wax-seal::before { position: absolute; inset: 6px; border: 1px solid #e4c2a3a0; border-radius: 50%; content: ""; }
-.wax-seal span { padding: 0 2px; font-size: 14px; }
+.wax-seal { position: absolute; z-index: 5; top: 58%; left: 50%; display: flex; align-items: center; justify-content: center; width: clamp(42px, 13.5vw, 54px); aspect-ratio: 1; border: 2px solid #906548; border-radius: 47% 53% 48% 52% / 52% 47% 53% 48%; color: #fff8ef; background: radial-gradient(circle at 35% 25%, #b99273, #94674c 72%); box-shadow: 0 3px 8px #775c4655, inset 0 0 0 3px #a77b5b; transform: translate(-50%, -50%); font: 500 18px/1 var(--serif); transition: opacity .25s ease, transform .3s ease; }
+.wax-seal::before { position: absolute; inset: 4px; border: 1px solid #e4c2a3a0; border-radius: 50%; content: ""; }
+.wax-seal span { padding: 0 1px; font-size: 11px; }
 .envelope.opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
 .envelope.opened .panel-top { transform: rotateX(175deg); transition-delay: .18s; }
 .envelope.opened .panel-left { transform: rotateY(-175deg); transition-delay: .62s; }
