@@ -124,27 +124,3 @@ function updateCountdown() {
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 
-const shareButton = document.getElementById("share-invite");
-const shareStatus = document.getElementById("share-status");
-shareButton.addEventListener("click", async () => {
-  const shareData = {
-    title: "Abd Elrahman & Reham — Wedding Invitation",
-    text: "Join us as we celebrate the wedding of Abd Elrahman and Reham on January 15, 2027, from 5:30 PM to 7:00 PM at Al-Mosheer Mosque, Al-Eman Hall, New Cairo.",
-    url: window.location.href,
-  };
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-      shareStatus.textContent = "Invitation shared. Thank you!";
-    } else if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
-      shareStatus.textContent = "Invitation link copied.";
-    } else {
-      shareStatus.textContent = "Copy this page link to share the invitation.";
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") shareStatus.textContent = "Unable to share right now. Please copy the page link.";
-  }
-});
-
