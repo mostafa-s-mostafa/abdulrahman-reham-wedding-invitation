@@ -21,13 +21,65 @@ function openInvitation() {
   // Start the song only after the visitor taps, which also satisfies browser autoplay rules.
   invitationAudio.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Reveal the invitation beneath the opening folds, without an intermediate card.
-  opening.classList.add("is-opening");
-  opening.inert = true;
-  invitation.inert = false;
-  invitation.setAttribute("aria-hidden", "false");
-  requestAnimationFrame(() => requestAnimationFrame(() => invitation.classList.add("is-visible")));
-  window.setTimeout(() => opening.remove(), reducedMotion ? 30 : 1950);
+  const home = document.createComment("invitation position");
+  invitation.before(home);
+  document.body.style.overflow = "hidden";
+  window.scrollTo(0, 0);
+  const pageWidth = invitation.offsetWidth;
+  const box = envelope.getBoundingClientRect();
+  const scale = Math.min(box.width * .90 / pageWidth,
+    box.height * .94 / invitation.querySelector(".countdown-section").offsetTop);
+  const crop = box.height * .94 / scale;
+  const insetX = (box.width - pageWidth * scale) / 2;
+  const insetY = box.height * .03;
+  const lift = Math.min(box.height * .46, Math.max(0, box.top - 12));
+
+  function finish() {
+    home.replaceWith(invitation);
+    invitation.removeAttribute("style");
+    invitation.style.opacity = "1";
+    invitation.style.transform = "none";
+    invitation.style.transition = "none";
+    invitation.inert = false;
+    invitation.setAttribute("aria-hidden", "false");
+    opening.remove();
+    document.body.style.overflow = "";
+  }
+  if (reducedMotion) { finish(); return; }
+
+  // Move the actual page between the envelope backing and its four folds.
+  envelope.append(invitation);
+  Object.assign(invitation.style, {
+    position: "absolute", left: insetX + "px", top: insetY + "px",
+    margin: "0", width: pageWidth + "px", height: crop + "px", minHeight: "0",
+    transformOrigin: "top left", transform: "scale(" + scale + ")",
+    transition: "none", opacity: "1", zIndex: "1", pointerEvents: "none",
+    textAlign: "initial", fontFamily: "var(--sans)", fontWeight: "300"
+  });
+  const rise = invitation.animate([
+    { transform: "scale(" + scale + ")" },
+    { transform: "translateY(" + (-lift) + "px) scale(" + scale + ")" }
+  ], { delay: 650, duration: 1150, easing: "ease-in-out", fill: "forwards" });
+
+  rise.finished.then(() => {
+    const start = invitation.getBoundingClientRect();
+    rise.cancel();
+    home.after(invitation);
+    invitation.removeAttribute("style");
+    Object.assign(invitation.style, {
+      opacity: "1", transition: "none", transform: "none",
+      transformOrigin: "top left", zIndex: "11"
+    });
+    const end = invitation.getBoundingClientRect();
+    const from = "translate(" + (start.left-end.left) + "px," +
+      (start.top-end.top) + "px) scale(" + start.width/end.width + ")";
+    opening.animate([{opacity:1},{opacity:0}], {duration:900,fill:"forwards"});
+    const expand = invitation.animate([
+      { transform: from, clipPath: "inset(0 0 " + Math.max(0,end.height-crop) + "px 0)" },
+      { transform: "none", clipPath: "inset(0)" }
+    ], { duration: 1050, easing: "cubic-bezier(.35,0,.18,1)" });
+    expand.finished.then(finish);
+  });
 }
 
 envelope.addEventListener("click", openInvitation);
@@ -95,3 +147,4 @@ shareButton.addEventListener("click", async () => {
     if (error.name !== "AbortError") shareStatus.textContent = "Unable to share right now. Please copy the page link.";
   }
 });
+
