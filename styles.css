@@ -36,8 +36,8 @@ body:has(.opening:not(.is-opening)) { overflow: hidden; }
 .panel-left { z-index: 3; background: #eddfcc; clip-path: polygon(0 0, 50% 58%, 0 100%); transform-origin: left center; }
 .panel-right { z-index: 3; background: #ddc8b0; clip-path: polygon(100% 0, 50% 58%, 100% 100%); transform-origin: right center; }
 .panel-top { z-index: 4; background: #f0e2d0; clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top; }
-.wax-seal { position: absolute; z-index: 5; top: 58%; left: 50%; display: flex; align-items: center; justify-content: center; width: clamp(52px, 16vw, 64px); aspect-ratio: 1; border: 2px solid #5a1519; border-radius: 47% 53% 48% 52% / 52% 47% 53% 48%; color: #fff8ef; background: radial-gradient(circle at 35% 25%, #8e3a35, #6a1b1f 72%); box-shadow: 0 3px 8px #775c4655, inset 0 0 0 3px #7d2a2a; transform: translate(-50%, -50%); font: 500 18px/1 var(--serif); transition: opacity .25s ease, transform .3s ease; }
-.wax-seal .seal-mark { display: block; width: 76%; height: auto; } .wax-seal::before { position: absolute; inset: 4px; border: 1px solid #e4c2a3a0; border-radius: 50%; content: ""; }
+.wax-seal { position: absolute; z-index: 5; top: 58%; left: 50%; display: flex; align-items: center; justify-content: center; width: clamp(62px, 19vw, 76px); aspect-ratio: 1; border: 2px solid #5a1519; border-radius: 47% 53% 48% 52% / 52% 47% 53% 48%; color: #fff8ef; background: radial-gradient(circle at 35% 25%, #8e3a35, #6a1b1f 72%); box-shadow: 0 3px 8px #775c4655, inset 0 0 0 3px #7d2a2a; transform: translate(-50%, -50%); font: 500 18px/1 var(--serif); transition: opacity .25s ease, transform .3s ease; }
+.wax-seal .seal-mark { display: block; width: 64%; height: auto; } .wax-seal::before { position: absolute; inset: 4px; border: 1px solid #e4c2a3a0; border-radius: 50%; content: ""; }
 .wax-seal span { padding: 0 1px; font-size: 11px; }
 .envelope.opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
 .envelope.opened .panel-top { transform: rotateX(175deg); transition-delay: .18s; }
