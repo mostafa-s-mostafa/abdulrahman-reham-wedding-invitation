@@ -20,13 +20,16 @@ function openInvitation() {
   envelope.classList.add("opened");
   // Start the song only after the visitor taps, which also satisfies browser autoplay rules.
   invitationAudio.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The top opens first, followed by both sides and the bottom. Then reveal the page.
   window.setTimeout(() => {
     opening.classList.add("is-opening");
+    opening.inert = true;
     invitation.inert = false;
     invitation.setAttribute("aria-hidden", "false");
     requestAnimationFrame(() => invitation.classList.add("is-visible"));
-    window.setTimeout(() => opening.remove(), 1000);
-  }, 480);
+    window.setTimeout(() => opening.remove(), reducedMotion ? 30 : 700);
+  }, reducedMotion ? 0 : 1850);
 }
 
 envelope.addEventListener("click", openInvitation);
